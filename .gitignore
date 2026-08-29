@@ -1,7 +1,9 @@
 .DS_Store
 .audit/
+.expo/
 build/
 node_modules/
+src-gen/
 *.tsbuildinfo
 
 # Beads stores its database outside Git objects.

@@ -1,0 +1,41 @@
+{
+  "name": "react-native-hx",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "host/index.ts",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": "22.22.0",
+    "pnpm": "10.13.1"
+  },
+  "scripts": {
+    "build": "pnpm clean && haxe build.hxml && tsc -p tsconfig.json",
+    "check": "pnpm toolchain:check && pnpm test",
+    "clean": "node scripts/clean.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "postinstall": "lix download",
+    "test": "pnpm build && pnpm test:source && pnpm test:generated && pnpm test:negative && pnpm test:host && pnpm format:check",
+    "test:generated": "node test/check-generated-output.mjs",
+    "test:negative": "node test/check-negative.mjs",
+    "test:host": "expo export --platform android --output-dir build/host --clear --no-bytecode && node test/check-host-output.mjs",
+    "test:source": "node --test test/source-boundary.test.mjs test/beads-wrapper.test.mjs",
+    "toolchain:check": "node scripts/check-toolchain.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-native": "0.86.2"
+  },
+  "devDependencies": {
+    "@babel/plugin-transform-typescript": "7.29.7",
+    "@types/react-native__assets-registry": "0.84.0",
+    "@types/react": "19.2.4",
+    "babel-preset-expo": "57.0.6",
+    "expo": "57.0.12",
+    "lix": "15.12.4",
+    "prettier": "3.6.2",
+    "typescript": "6.0.3"
+  }
+}

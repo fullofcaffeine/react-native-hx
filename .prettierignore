@@ -1,0 +1,4 @@
+# Beads and the compiler own these generated records.
+.beads/
+build/
+src-gen/

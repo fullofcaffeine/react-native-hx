@@ -1,0 +1,14 @@
+{
+  "name": "react-native-hx",
+  "url": "https://github.com/fullofcaffeine/react-native-hx",
+  "license": "Proprietary",
+  "tags": ["extern", "genes", "haxe", "react-native", "typescript"],
+  "description": "Typed Haxe externs for a closed React Native component surface.",
+  "version": "0.1.0",
+  "releasenote": "Extract the proven React Native component and style contracts from GameCarry.",
+  "contributors": ["repository owner"],
+  "classPath": "src",
+  "dependencies": {
+    "genes-ts": "1.39.0"
+  }
+}

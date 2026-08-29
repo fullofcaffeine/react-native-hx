@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "react-native-hx host proof",
+    "slug": "react-native-hx-host-proof",
+    "version": "0.1.0",
+    "runtimeVersion": "1",
+    "newArchEnabled": true,
+    "android": {
+      "package": "dev.reactnativehx.proof"
+    }
+  }
+}
