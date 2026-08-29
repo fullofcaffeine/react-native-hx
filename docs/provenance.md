@@ -1,0 +1,59 @@
+# Source provenance
+
+react-native-hx began as a product-neutral incubator in GameCarry. The
+repository owner authorized this private extraction through Bead `gc-ea7.2`.
+
+## Accepted source
+
+- Repository: `https://github.com/fullofcaffeine/gamecarry`
+- Revision: `38613833ac261e417a6001ef67370431cecd1b8d`
+- Path: `packages/react-native-hx`
+- Git tree: `a9b4ac972195f3d4db43a9f5cd0af097329c6b2c`
+- Reproducible Git archive SHA-256: `bb60d5c1c73849c6afac2e3a24f52b27abcdaa7f2226a30a6e983f884781ca47`
+- Package: `@gamecarry/react-native-hx` version `0.0.0`, private
+- Source license: no public redistribution grant
+
+The extraction keeps five source modules byte-identical. `Style.hx` changes one
+documentation sentence to remove a GameCarry product name. Its types and
+generated output do not change.
+
+| Source file                                       | SHA-256                                                            |
+| ------------------------------------------------- | ------------------------------------------------------------------ |
+| `src/reactnativehx/Accessibility.hx`              | `a5270614feaa155817a670008d70c4cffab220c99630179e4b74ca4b1172bae5` |
+| `src/reactnativehx/Pressable.hx`                  | `8d9b6d971f4509af4372562e94f00a356fc2aea242450a78f33134c9e3c81af5` |
+| `src/reactnativehx/Style.hx` (GameCarry source)   | `cb35760990cee83146ca425df43b870d8ea44d31c75567daed5af153cb17a8bc` |
+| `src/reactnativehx/Style.hx` (neutral extraction) | `7ccdf132cf07d7dd7b2a856249b0730e71bf5e7b227e6b53c1697a6cd9b47551` |
+| `src/reactnativehx/StyleSheet.hx`                 | `86f1c709c9e2f7d53a7bd4dda6ae1928ab0e92c2721ca2267f3196e86b03663b` |
+| `src/reactnativehx/Text.hx`                       | `792c87be68803967592e68f4b0985526562ab5c38ce5c168289997e2582cfab9` |
+| `src/reactnativehx/View.hx`                       | `4ff69def77e6e9d568368f2aaceb8b723a1878511e97690554a5134841f42206` |
+
+From GameCarry, this command reproduces the archive digest:
+
+```sh
+git archive --format=tar 38613833ac261e417a6001ef67370431cecd1b8d packages/react-native-hx
+```
+
+GameCarry introduced the source in commit
+`eab465f954e807fb4e0548f3cd44729cb2ff9bac`.
+
+## Pinned extraction toolchain
+
+| Tool or native package | Version or revision                        |
+| ---------------------- | ------------------------------------------ |
+| Node                   | `22.22.0`                                  |
+| pnpm                   | `10.13.1`                                  |
+| Haxe                   | `4.3.7`                                    |
+| Lix npm package        | `15.12.4`                                  |
+| Lix CLI identity       | `15.12.2`                                  |
+| Genes package          | `genes-ts` `1.39.0`                        |
+| Genes revision         | `c9a406bd4c9308fcb806c5033b40ffb3951d3624` |
+| helder.set             | `0.3.1`                                    |
+| TypeScript             | `6.0.3`                                    |
+| React                  | `19.2.3`                                   |
+| React types            | `19.2.4`                                   |
+| React Native           | `0.86.2`                                   |
+| Expo host tracer       | `57.0.12`                                  |
+| Expo Babel preset      | `57.0.6`                                   |
+
+The repository bootstrap and host fixture are extraction changes. They are not
+part of the accepted GameCarry subtree. Product policy remains in consumers.

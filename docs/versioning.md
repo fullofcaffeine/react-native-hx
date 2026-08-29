@@ -1,0 +1,34 @@
+# Version and release policy
+
+react-native-hx uses semantic versions. The library stays before version 1.0
+until two consumers complete migration and one additive API change passes
+review.
+
+## Compatibility
+
+- A patch release corrects documentation, tests, or behavior without changing
+  an authored Haxe type.
+- A minor release can add a React Native API or change a pre-1.0 Haxe type.
+- Every API addition needs a real consumer and focused native evidence.
+- Each release states the exact supported React Native and Genes versions.
+
+The first package version is `react-native-hx` `0.1.0`. It supports React
+Native 0.86.2 and Genes 1.39.0 at the revisions in `docs/provenance.md`.
+
+## Release admission
+
+A release needs this evidence on one unchanged commit:
+
+1. Haxe compilation passes with the pinned Genes revision.
+2. Strict TypeScript checking passes with `skipLibCheck` disabled.
+3. Generated-output tests prove exact native imports and prop types.
+4. Negative Haxe fixtures reject unreviewed roles, styles, and callbacks.
+5. A real React Native or Expo host proves the generated component tree.
+6. A clean checkout recovers dependencies and passes `pnpm check`.
+7. The pull request records agent ownership and exact local evidence.
+
+Tag the accepted merge as `v<version>`. Consumers must pin the merge commit,
+not a feature branch or a mutable branch name.
+
+Do not remove the GameCarry incubator until GameCarry and Caffeine both pin the
+accepted replacement.
