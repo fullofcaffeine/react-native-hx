@@ -6,7 +6,18 @@ const proof = await readFile(
   "utf8",
 );
 
-assert.match(proof, /import \{[^}]*\bTextInput\b[^}]*\} from "react-native"/);
+const nativeImport = proof.match(/import \{([^}]+)\} from "react-native"/);
+assert.ok(
+  nativeImport,
+  "The fixture must import the official native components",
+);
+assert.deepEqual(
+  nativeImport[1]
+    .split(",")
+    .map((name) => name.trim())
+    .sort(),
+  ["Pressable", "ScrollView", "StyleSheet", "Text", "TextInput", "View"],
+);
 assert.match(proof, /export function ProofScreen\(\): JSX\.Element/);
 assert.match(
   proof,
