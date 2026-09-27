@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 
 const packageRoot = fileURLToPath(new URL("../", import.meta.url));
 const fixtures = [
+  { name: "wrong-text-callback", diagnostic: "String should be Int" },
+  {
+    name: "unknown-keyboard-taps",
+    diagnostic: "String should be Null<reactnativehx.KeyboardTapPersistence>",
+  },
   {
     name: "wrong-press-callback",
     diagnostic: "reactnativehx.PressEvent should be String",

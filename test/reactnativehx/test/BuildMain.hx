@@ -1,6 +1,9 @@
 package reactnativehx.test;
 
 import genes.react.Element;
+import reactnativehx.TextInput in NativeTextInput;
+import reactnativehx.ScrollView in NativeScrollView;
+import reactnativehx.ScrollView.KeyboardTapPersistence;
 import genes.react.JSX.*;
 import reactnativehx.Accessibility.AccessibilityRole;
 import reactnativehx.Pressable in NativePressable;
@@ -60,8 +63,13 @@ function ProofScreen():Element {
   });
 
   function inspect(_event:PressEvent):Void {}
+  function changed(value:String):Void { trace(value.length); }
 
-  return <NativeView style={styles.screen} testID="proof-screen">
+  // Preserve the closed union through the pinned compiler's JSX prop temporary.
+  final keyboardTaps:KeyboardTapPersistence = KeyboardTapPersistence.Handled;
+  return <NativeScrollView style={styles.screen} contentContainerStyle={styles.action} keyboardShouldPersistTaps={keyboardTaps} testID="capture-scroll">
+    <NativeView testID="proof-screen">
+    <NativeTextInput value="Example text" onChangeText={changed} multiline={true} editable={true} placeholder="Write a note" accessibilityLabel="Note text" style={styles.label} testID="capture-input" />
     <NativeText accessibilityRole={AccessibilityRole.Header} style={styles.label}>
       Neutral React Native proof
     </NativeText>
@@ -74,5 +82,6 @@ function ProofScreen():Element {
     >
       <NativeText>Inspect archive</NativeText>
     </NativePressable>
-  </NativeView>;
+    </NativeView>
+  </NativeScrollView>;
 }
