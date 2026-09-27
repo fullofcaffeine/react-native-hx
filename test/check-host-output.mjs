@@ -26,6 +26,8 @@ const text = (
   await Promise.all(bundles.map((file) => readFile(file, "utf8")))
 ).join("\n");
 assert.match(text, /proof-screen/);
+assert.match(text, /capture-input/);
+assert.match(text, /capture-scroll/);
 assert.match(text, /inspect-action/);
 assert.match(text, /Inspect the selected archive/);
 

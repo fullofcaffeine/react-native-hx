@@ -57,3 +57,16 @@ GameCarry introduced the source in commit
 
 The repository bootstrap and host fixture are extraction changes. They are not
 part of the accepted GameCarry subtree. Product policy remains in consumers.
+
+## Text capture addition
+
+Task `rnhx-ybs` adds authored bindings in this library. Caffeine task
+`caffeine-g8z.10` supplies the concrete consumer need: editable text inside a
+scrollable mobile capture screen. No Caffeine source or product policy is copied.
+
+The property types come from the pinned React Native 0.86.2 declarations:
+`Libraries/Components/TextInput/TextInput.d.ts` and
+`Libraries/Components/ScrollView/ScrollView.d.ts`. Strict generated TypeScript
+checks the selected subset against those declarations. Native defaults and
+behavior remain with React Native. The original extraction hashes still apply
+to the original six modules; the two new modules are separately authored.

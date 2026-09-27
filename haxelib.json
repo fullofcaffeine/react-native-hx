@@ -4,8 +4,8 @@
   "license": "Proprietary",
   "tags": ["extern", "genes", "haxe", "react-native", "typescript"],
   "description": "Typed Haxe externs for a closed React Native component surface.",
-  "version": "0.1.0",
-  "releasenote": "Extract the proven React Native component and style contracts from GameCarry.",
+  "version": "0.2.0",
+  "releasenote": "Add typed text input and scrolling controls for mobile capture.",
   "contributors": ["repository owner"],
   "classPath": "src",
   "dependencies": {

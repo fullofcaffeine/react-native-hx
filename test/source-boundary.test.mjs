@@ -42,7 +42,11 @@ const expectedHashes = new Map([
 ]);
 
 test("the extracted source remains the reviewed neutral surface", async () => {
-  assert.deepEqual((await readdir(root)).sort(), expected);
+  const additions = ["ScrollView.hx", "TextInput.hx"];
+  assert.deepEqual(
+    (await readdir(root)).sort(),
+    [...expected, ...additions].sort(),
+  );
   const sourceFiles = await Promise.all(
     expected.map(async (name) => {
       const source = await readFile(path.join(root, name), "utf8");
@@ -54,6 +58,8 @@ test("the extracted source remains the reviewed neutral surface", async () => {
       return source;
     }),
   );
+  for (const name of additions)
+    sourceFiles.push(await readFile(path.join(root, name), "utf8"));
   const source = sourceFiles.join("\n");
 
   assert.doesNotMatch(

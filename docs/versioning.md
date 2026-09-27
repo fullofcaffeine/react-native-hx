@@ -32,3 +32,10 @@ not a feature branch or a mutable branch name.
 
 Do not remove the GameCarry incubator until GameCarry and Caffeine both pin the
 accepted replacement.
+
+## 0.2.0 candidate
+
+This additive minor release introduces `TextInput` and `ScrollView` contracts.
+It retains the 0.1.0 React Native and Genes compatibility pins. The new controls
+need review and an accepted merge before consumer adoption. Existing extracted
+source remains unchanged.

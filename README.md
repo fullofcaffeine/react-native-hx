@@ -4,9 +4,10 @@ react-native-hx gives Haxe applications a small, typed React Native component
 surface. It emits direct imports from `react-native` and adds no wrapper
 runtime.
 
-The first release contains these contracts:
+The library contains these contracts:
 
 - `View`, `Text`, and `Pressable`;
+- controlled `TextInput` and `ScrollView`;
 - the press callback event;
 - reviewed accessibility roles;
 - closed view-style and text-style records; and
@@ -66,3 +67,41 @@ scripts/beads/bd.sh prime
 
 See `docs/provenance.md` for the exact GameCarry source. See
 `docs/versioning.md` for compatibility and release rules.
+
+## Text capture controls
+
+Version 0.2.0 adds a small text-entry surface for mobile capture. `TextInput`
+accepts a string value and a `String -> Void` change callback. It also supports
+multiline and editable flags, placeholder text, an accessibility label, a test
+identifier, and the existing text-style subset.
+
+`ScrollView` accepts children, viewport and content styles, an accessibility
+label, and a test identifier. `KeyboardTapPersistence` selects `Always`,
+`Never`, or `Handled`. Deprecated Boolean aliases are outside this subset.
+The consumer must provide a bounded viewport and choose its keyboard layout.
+
+For example, authored Haxe can use these direct native components:
+
+```haxe
+import reactnativehx.TextInput in NativeTextInput;
+import reactnativehx.ScrollView in NativeScrollView;
+import reactnativehx.ScrollView.KeyboardTapPersistence;
+
+// `text` and `setText` belong to the consuming component.
+final taps:KeyboardTapPersistence = KeyboardTapPersistence.Handled;
+return <NativeScrollView keyboardShouldPersistTaps={taps}>
+  <NativeTextInput value={text} onChangeText={setText} multiline={true}
+    accessibilityLabel="Note text" />
+</NativeScrollView>;
+```
+
+React Native owns native input and scroll behavior. The consumer owns state,
+validation, saving, recovery, and keyboard accessibility. The host export test
+proves bundling only. It does not prove typing, scrolling, or keyboard behavior
+on a device. Text input refs, selection, submission events, secure entry,
+virtualized lists, and automatic keyboard layout remain outside this addition.
+
+The pinned Genes compiler can widen an inline enum literal when it extracts
+nested JSX props into a temporary object. The example uses a typed local value
+to preserve the closed union. This compiler limitation remains separate from
+the binding contract; no generated output or native types are weakened.

@@ -6,15 +6,20 @@ const proof = await readFile(
   "utf8",
 );
 
-assert.match(
-  proof,
-  /import \{StyleSheet, View, Text, Pressable\} from "react-native"/,
-);
+assert.match(proof, /import \{[^}]*\bTextInput\b[^}]*\} from "react-native"/);
 assert.match(proof, /export function ProofScreen\(\): JSX\.Element/);
 assert.match(
   proof,
   /const inspect: \(\(_event: import\('react-native'\)\.GestureResponderEvent\) => void\) = function/,
 );
+assert.match(proof, /<ScrollView/);
+assert.match(proof, /<TextInput/);
+assert.match(
+  proof,
+  /const keyboardTaps: 'always' \| 'never' \| 'handled' = "handled"/,
+);
+assert.match(proof, /keyboardShouldPersistTaps=/);
+assert.match(proof, /value: string/);
 assert.match(proof, /accessibilityRole="header"/);
 assert.match(proof, /accessibilityRole="button"/);
 assert.doesNotMatch(proof, /\bany\b|\bDynamic\b|unsafeCast|gamecarry/i);
