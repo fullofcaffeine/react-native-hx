@@ -2,6 +2,15 @@ package reactnativehx;
 
 import reactnativehx.Style.TextStyle;
 
+/** Native capitalization modes. This controls input assistance, not validation. */
+@:ts.type("'none' | 'sentences' | 'words' | 'characters'")
+enum abstract TextCapitalization(String) to String {
+  final None = "none";
+  final Sentences = "sentences";
+  final Words = "words";
+  final Characters = "characters";
+}
+
 /** Controlled text entry subset. The native component owns input events and editing. */
 @:genes.compilerInternal
 @:genes.semanticOnly
@@ -14,6 +23,13 @@ typedef TextInputProps = {
   final ?multiline:Bool;
   @:ts.optional
   final ?editable:Bool;
+  /** Obscures native input display; it does not secure application storage. */
+  @:ts.optional
+  final ?secureTextEntry:Bool;
+  @:ts.optional
+  final ?autoCorrect:Bool;
+  @:ts.optional
+  final ?autoCapitalize:TextCapitalization;
   @:ts.optional
   final ?placeholder:String;
   @:ts.optional

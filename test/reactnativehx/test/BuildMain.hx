@@ -2,6 +2,7 @@ package reactnativehx.test;
 
 import genes.react.Element;
 import reactnativehx.TextInput in NativeTextInput;
+import reactnativehx.TextInput.TextCapitalization;
 import reactnativehx.ScrollView in NativeScrollView;
 import reactnativehx.ScrollView.KeyboardTapPersistence;
 import genes.react.JSX.*;
@@ -67,9 +68,12 @@ function ProofScreen():Element {
 
   // Preserve the closed union through the pinned compiler's JSX prop temporary.
   final keyboardTaps:KeyboardTapPersistence = KeyboardTapPersistence.Handled;
+  final capitalization:TextCapitalization = TextCapitalization.None;
   return <NativeScrollView style={styles.screen} contentContainerStyle={styles.action} keyboardShouldPersistTaps={keyboardTaps} testID="capture-scroll">
     <NativeView testID="proof-screen">
     <NativeTextInput value="Example text" onChangeText={changed} multiline={true} editable={true} placeholder="Write a note" accessibilityLabel="Note text" style={styles.label} testID="capture-input" />
+    <NativeTextInput secureTextEntry={true} autoCorrect={false} autoCapitalize={capitalization}
+      accessibilityLabel="Password" style={styles.label} testID="password-input" />
     <NativeText accessibilityRole={AccessibilityRole.Header} style={styles.label}>
       Neutral React Native proof
     </NativeText>

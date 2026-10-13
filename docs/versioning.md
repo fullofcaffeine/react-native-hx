@@ -39,3 +39,10 @@ This additive minor release introduces `TextInput` and `ScrollView` contracts.
 It retains the 0.1.0 React Native and Genes compatibility pins. The new controls
 need review and an accepted merge before consumer adoption. Existing extracted
 source remains unchanged.
+
+## 0.3.0 candidate
+
+This additive minor release exposes native password masking, correction, and
+closed capitalization options on the existing TextInput component. The pinned
+Genes, React Native, React, Expo, and TypeScript versions remain unchanged.
+Consumer adoption requires an accepted merge and separate device evidence.

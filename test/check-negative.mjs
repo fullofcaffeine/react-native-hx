@@ -4,6 +4,14 @@ import { fileURLToPath } from "node:url";
 
 const packageRoot = fileURLToPath(new URL("../", import.meta.url));
 const fixtures = [
+  {
+    name: "wrong-secure-entry",
+    diagnostic: "String should be Null<Bool>",
+  },
+  {
+    name: "unknown-capitalization",
+    diagnostic: "String should be Null<reactnativehx.TextCapitalization>",
+  },
   { name: "wrong-text-callback", diagnostic: "String should be Int" },
   {
     name: "unknown-keyboard-taps",
