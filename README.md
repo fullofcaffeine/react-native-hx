@@ -98,10 +98,30 @@ return <NativeScrollView keyboardShouldPersistTaps={taps}>
 React Native owns native input and scroll behavior. The consumer owns state,
 validation, saving, recovery, and keyboard accessibility. The host export test
 proves bundling only. It does not prove typing, scrolling, or keyboard behavior
-on a device. Text input refs, selection, submission events, secure entry,
+on a device. Text input refs, selection, submission events,
 virtualized lists, and automatic keyboard layout remain outside this addition.
 
 The pinned Genes compiler can widen an inline enum literal when it extracts
 nested JSX props into a temporary object. The example uses a typed local value
 to preserve the closed union. This compiler limitation remains separate from
 the binding contract; no generated output or native types are weakened.
+
+## Password input options
+
+Version 0.3.0 adds optional `secureTextEntry` and `autoCorrect` Boolean props.
+`TextCapitalization` selects `None`, `Sentences`, `Words`, or `Characters` for
+`autoCapitalize`. Omitted props retain React Native defaults.
+
+```haxe
+import reactnativehx.TextInput.TextCapitalization;
+
+final capitalization:TextCapitalization = TextCapitalization.None;
+return <NativeTextInput secureTextEntry={true} autoCorrect={false}
+  autoCapitalize={capitalization} accessibilityLabel="Password" />;
+```
+
+Use a single-line field: React Native does not support secure entry with
+multiline input. Masking changes the native display only. The consumer still
+owns validation, session lifetime, secret handling, and protected storage.
+The fixture sends no password to logs or persistent storage. Native device
+behavior requires a separate consumer test; Expo export proves bundling only.
