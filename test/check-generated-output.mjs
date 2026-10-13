@@ -30,7 +30,7 @@ assert.match(
   /const keyboardTaps: 'always' \| 'never' \| 'handled' = "handled"/,
 );
 assert.match(proof, /keyboardShouldPersistTaps=/);
-assert.match(proof, /secureTextEntry=\{true\}/);
+assert.match(proof, /<TextInput secureTextEntry(?:=\{true\})?\s/);
 assert.match(proof, /autoCorrect=\{false\}/);
 assert.match(proof, /autoCapitalize=\{capitalization\}/);
 assert.match(
