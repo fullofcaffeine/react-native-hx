@@ -55,3 +55,12 @@ is intentionally not exposed by this two-state subset. Existing toolchain and
 native dependency pins stay unchanged. The native properties describe a control;
 consumers still own its state, actions, persistence and device verification.
 Consumer adoption waits for review and an accepted merge.
+
+## 0.5.0 candidate
+
+This additive minor release exposes native text focus, blur, selection-change,
+controlled selection and autoFocus properties. Focus events remain opaque.
+Selection events expose UTF-16 start and end offsets; a controlled caret can
+omit end. Existing dependency pins stay unchanged. Consumers own selection,
+composition, keyboard layout, commands and persistence. Adoption requires review
+and an accepted merge; the host bundle does not prove device interaction.

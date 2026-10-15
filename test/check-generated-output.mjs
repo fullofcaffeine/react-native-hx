@@ -30,7 +30,10 @@ assert.match(
   /const keyboardTaps: 'always' \| 'never' \| 'handled' = "handled"/,
 );
 assert.match(proof, /keyboardShouldPersistTaps=/);
-assert.match(proof, /<TextInput secureTextEntry(?:=\{true\})?\s/);
+assert.match(
+  proof,
+  /<TextInput selection=\{\{"start": 0\}\} secureTextEntry(?:=\{true\})?\s/,
+);
 assert.match(proof, /autoCorrect=\{false\}/);
 assert.match(proof, /autoCapitalize=\{capitalization\}/);
 assert.match(
@@ -48,3 +51,13 @@ assert.match(
 assert.doesNotMatch(proof, /\bany\b|\bDynamic\b|unsafeCast|gamecarry/i);
 
 process.stdout.write("React Native Haxe imports and props are exact.\n");
+
+assert.match(proof, /autoFocus/);
+assert.match(proof, /import\('react-native'\)\.FocusEvent/);
+assert.match(proof, /import\('react-native'\)\.BlurEvent/);
+assert.match(proof, /import\('react-native'\)\.TextInputSelectionChangeEvent/);
+assert.match(
+  proof,
+  /event\.nativeEvent\.selection\.end - event\.nativeEvent\.selection\.start/,
+);
+assert.match(proof, /selection=\{\{"start": 1, "end": 3\}\}/);

@@ -4,6 +4,15 @@ import { fileURLToPath } from "node:url";
 
 const packageRoot = fileURLToPath(new URL("../", import.meta.url));
 const fixtures = [
+  { name: "wrong-selection-offset", diagnostic: "String should be Int" },
+  {
+    name: "wrong-focus-callback",
+    diagnostic: "reactnativehx.TextFocusEvent should be String",
+  },
+  {
+    name: "wrong-selection-callback",
+    diagnostic: "reactnativehx.TextSelectionEvent should be String",
+  },
   { name: "wrong-checked-state", diagnostic: "String should be Null<Bool>" },
   {
     name: "wrong-secure-entry",

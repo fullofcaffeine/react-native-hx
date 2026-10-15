@@ -88,3 +88,12 @@ Caffeine task `caffeine-g8z.10.4` owns the consumer need and product behavior.
 | ------------------ | ------------------------------------------------------------------ |
 | `Accessibility.hx` | `73aae73b9e1dd6821a5b59f4ad2a3888d9e36327dd1979ff9096258dbdb933f9` |
 | `Pressable.hx`     | `82e50d1745106b6f8fc07d1fb7b61acd25859486d9cb7aaa8ac28202c75b0a83` |
+
+## Text focus and selection addition
+
+Task `rnhx-azm` adds properties to the separately authored TextInput binding.
+Caffeine task `caffeine-g8z.10.4` needs an active-block toolbar and focus after
+insertion. React Native 0.86.2 owns the declarations in
+`Libraries/Components/TextInput/TextInput.d.ts` and
+`Libraries/Types/CoreEventTypes.d.ts`. The binding names the exported native
+event types directly. It contains no DOM adapter or product policy.

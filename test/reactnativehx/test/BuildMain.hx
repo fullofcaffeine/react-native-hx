@@ -71,8 +71,8 @@ function ProofScreen():Element {
   final capitalization:TextCapitalization = TextCapitalization.None;
   return <NativeScrollView style={styles.screen} contentContainerStyle={styles.action} keyboardShouldPersistTaps={keyboardTaps} testID="capture-scroll">
     <NativeView testID="proof-screen">
-    <NativeTextInput value="Example text" onChangeText={changed} multiline={true} editable={true} placeholder="Write a note" accessibilityLabel="Note text" style={styles.label} testID="capture-input" />
-    <NativeTextInput secureTextEntry={true} autoCorrect={false} autoCapitalize={capitalization}
+    <NativeTextInput value="Example text" autoFocus={true} selection={{start: 1, end: 3}} onFocus={_ -> trace("focused")} onBlur={_ -> trace("blurred")} onSelectionChange={event -> trace(event.nativeEvent.selection.end - event.nativeEvent.selection.start)} onChangeText={changed} multiline={true} editable={true} placeholder="Write a note" accessibilityLabel="Note text" style={styles.label} testID="capture-input" />
+    <NativeTextInput selection={{start: 0}} secureTextEntry={true} autoCorrect={false} autoCapitalize={capitalization}
       accessibilityLabel="Password" style={styles.label} testID="password-input" />
     <NativeText accessibilityRole={AccessibilityRole.Header} style={styles.label}>
       Neutral React Native proof

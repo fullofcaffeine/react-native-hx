@@ -11,6 +11,35 @@ enum abstract TextCapitalization(String) to String {
   final Characters = "characters";
 }
 
+/** Native focus events stay opaque until a consumer needs a particular field. */
+@:ts.type("import('react-native').FocusEvent")
+extern class TextFocusEvent {}
+
+/** Native blur callback; no DOM event or application state is introduced. */
+@:ts.type("import('react-native').BlurEvent")
+extern class TextBlurEvent {}
+
+/** Native offsets use JavaScript UTF-16 units. Both endpoints are present in events. */
+typedef TextSelection = {
+  final start:Int;
+  final end:Int;
+}
+
+/** A controlled caret can omit end; React Native then uses start for both endpoints. */
+@:genes.compilerInternal
+@:genes.semanticOnly
+typedef TextSelectionRange = {
+  final start:Int;
+  @:ts.optional
+  final ?end:Int;
+}
+
+/** Narrow read surface of the exact native selection event. */
+@:ts.type("import('react-native').TextInputSelectionChangeEvent")
+extern class TextSelectionEvent {
+  final nativeEvent:{final selection:TextSelection;};
+}
+
 /** Controlled text entry subset. The native component owns input events and editing. */
 @:genes.compilerInternal
 @:genes.semanticOnly
@@ -19,6 +48,16 @@ typedef TextInputProps = {
   final ?value:String;
   @:ts.optional
   final ?onChangeText:String->Void;
+  @:ts.optional
+  final ?autoFocus:Bool;
+  @:ts.optional
+  final ?onFocus:TextFocusEvent->Void;
+  @:ts.optional
+  final ?onBlur:TextBlurEvent->Void;
+  @:ts.optional
+  final ?onSelectionChange:TextSelectionEvent->Void;
+  @:ts.optional
+  final ?selection:TextSelectionRange;
   @:ts.optional
   final ?multiline:Bool;
   @:ts.optional
