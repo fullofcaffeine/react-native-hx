@@ -30,6 +30,8 @@ assert.match(text, /capture-input/);
 assert.match(text, /password-input/);
 assert.match(text, /capture-scroll/);
 assert.match(text, /inspect-action/);
+assert.match(text, /checked-option/);
+assert.match(text, /Example checked option/);
 assert.match(text, /Inspect the selected archive/);
 
 process.stdout.write(

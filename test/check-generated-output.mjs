@@ -40,6 +40,11 @@ assert.match(
 assert.match(proof, /value: string/);
 assert.match(proof, /accessibilityRole="header"/);
 assert.match(proof, /accessibilityRole="button"/);
+assert.match(proof, /accessibilityRole="checkbox"/);
+assert.match(
+  proof,
+  /accessibilityState=\{\{"checked": true, "disabled": false\}\}/,
+);
 assert.doesNotMatch(proof, /\bany\b|\bDynamic\b|unsafeCast|gamecarry/i);
 
 process.stdout.write("React Native Haxe imports and props are exact.\n");

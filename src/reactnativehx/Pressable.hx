@@ -2,6 +2,7 @@ package reactnativehx;
 
 import genes.react.Node;
 import reactnativehx.Accessibility.AccessibilityRole;
+import reactnativehx.Accessibility.AccessibilityState;
 import reactnativehx.Style.ViewStyle;
 
 /** Exact native event delivered to one React Native press callback. */
@@ -17,6 +18,9 @@ typedef PressableProps = {
 
   @:ts.optional
   final ?accessibilityRole:AccessibilityRole;
+
+  @:ts.optional
+  final ?accessibilityState:AccessibilityState;
 
   @:ts.optional
   final ?children:Node;

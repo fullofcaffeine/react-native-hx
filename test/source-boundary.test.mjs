@@ -17,11 +17,11 @@ const expected = [
 const expectedHashes = new Map([
   [
     "Accessibility.hx",
-    "a5270614feaa155817a670008d70c4cffab220c99630179e4b74ca4b1172bae5",
+    "73aae73b9e1dd6821a5b59f4ad2a3888d9e36327dd1979ff9096258dbdb933f9",
   ],
   [
     "Pressable.hx",
-    "8d9b6d971f4509af4372562e94f00a356fc2aea242450a78f33134c9e3c81af5",
+    "82e50d1745106b6f8fc07d1fb7b61acd25859486d9cb7aaa8ac28202c75b0a83",
   ],
   [
     "Style.hx",
@@ -41,7 +41,7 @@ const expectedHashes = new Map([
   ],
 ]);
 
-test("the extracted source remains the reviewed neutral surface", async () => {
+test("the evolved source retains the reviewed neutral surface", async () => {
   const additions = ["ScrollView.hx", "TextInput.hx"];
   assert.deepEqual(
     (await readdir(root)).sort(),
@@ -53,7 +53,7 @@ test("the extracted source remains the reviewed neutral surface", async () => {
       assert.equal(
         createHash("sha256").update(source).digest("hex"),
         expectedHashes.get(name),
-        `${name} differs from the reviewed extraction`,
+        `${name} differs from the reviewed source revision`,
       );
       return source;
     }),

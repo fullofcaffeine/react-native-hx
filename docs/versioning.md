@@ -46,3 +46,12 @@ This additive minor release exposes native password masking, correction, and
 closed capitalization options on the existing TextInput component. The pinned
 Genes, React Native, React, Expo, and TypeScript versions remain unchanged.
 Consumer adoption requires an accepted merge and separate device evidence.
+
+## 0.4.0 candidate
+
+This additive minor release exposes the native checkbox role and optional
+Boolean checked and disabled accessibility states on Pressable. Mixed state
+is intentionally not exposed by this two-state subset. Existing toolchain and
+native dependency pins stay unchanged. The native properties describe a control;
+consumers still own its state, actions, persistence and device verification.
+Consumer adoption waits for review and an accepted merge.
