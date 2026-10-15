@@ -44,6 +44,9 @@ extern class TextSelectionEvent {
 @:genes.compilerInternal
 @:genes.semanticOnly
 typedef TextInputProps = {
+  /** Receives the mounted native input, or null when React detaches the ref. */
+  @:ts.optional
+  final ?ref:Null<TextInput>->Void;
   @:ts.optional
   final ?value:String;
   @:ts.optional
@@ -82,4 +85,9 @@ typedef TextInputProps = {
 /** Direct native import; consumers own validation, persistence, and keyboard layout. */
 @:jsRequire("react-native", "TextInput")
 @:genes.jsxComponentProps("reactnativehx.TextInput.TextInputProps")
-extern class TextInput {}
+extern class TextInput {
+  /** Requests native focus; platform keyboard behavior remains native-owned. */
+  function focus():Void;
+  /** Removes focus from this native input. */
+  function blur():Void;
+}

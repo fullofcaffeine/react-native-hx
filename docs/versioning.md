@@ -64,3 +64,12 @@ Selection events expose UTF-16 start and end offsets; a controlled caret can
 omit end. Existing dependency pins stay unchanged. Consumers own selection,
 composition, keyboard layout, commands and persistence. Adoption requires review
 and an accepted merge; the host bundle does not prove device interaction.
+
+## 0.6.0 candidate
+
+This additive minor release exposes a nullable callback ref on TextInput and
+its native focus and blur methods. React owns attachment and detachment;
+consumers must handle null and keep refs outside durable content. Existing
+dependency pins stay unchanged. The library adds no wrapper or focus policy.
+Consumer adoption requires review and an accepted merge. Native keyboard and
+focus behavior still need device evidence in each consumer.
