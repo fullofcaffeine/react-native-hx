@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const packageRoot = fileURLToPath(new URL("../", import.meta.url));
 const fixtures = [
+  { name: "wrong-checked-state", diagnostic: "String should be Null<Bool>" },
   {
     name: "wrong-secure-entry",
     diagnostic: "String should be Null<Bool>",

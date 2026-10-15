@@ -86,6 +86,11 @@ function ProofScreen():Element {
     >
       <NativeText>Inspect archive</NativeText>
     </NativePressable>
+    <NativePressable accessibilityRole={AccessibilityRole.Checkbox}
+      accessibilityState={{checked: true, disabled: false}}
+      accessibilityLabel="Example checked option" onPress={inspect} testID="checked-option">
+      <NativeText>Checked option</NativeText>
+    </NativePressable>
     </NativeView>
   </NativeScrollView>;
 }

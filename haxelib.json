@@ -4,8 +4,8 @@
   "license": "Proprietary",
   "tags": ["extern", "genes", "haxe", "react-native", "typescript"],
   "description": "Typed Haxe externs for a closed React Native component surface.",
-  "version": "0.3.0",
-  "releasenote": "Add native password masking and typed capitalization options.",
+  "version": "0.4.0",
+  "releasenote": "Add typed checkbox accessibility roles and two-state checked properties.",
   "contributors": ["repository owner"],
   "classPath": "src",
   "dependencies": {

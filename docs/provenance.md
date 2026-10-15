@@ -13,7 +13,7 @@ repository owner authorized this private extraction through Bead `gc-ea7.2`.
 - Package: `@gamecarry/react-native-hx` version `0.0.0`, private
 - Source license: no public redistribution grant
 
-The extraction keeps five source modules byte-identical. `Style.hx` changes one
+The initial extraction kept five source modules byte-identical. `Style.hx` changes one
 documentation sentence to remove a GameCarry product name. Its types and
 generated output do not change.
 
@@ -68,5 +68,23 @@ The property types come from the pinned React Native 0.86.2 declarations:
 `Libraries/Components/TextInput/TextInput.d.ts` and
 `Libraries/Components/ScrollView/ScrollView.d.ts`. Strict generated TypeScript
 checks the selected subset against those declarations. Native defaults and
-behavior remain with React Native. The original extraction hashes still apply
-to the original six modules; the two new modules are separately authored.
+behavior remain with React Native. At that release, the original extraction hashes still applied
+to the original six modules; the two new modules were separately authored.
+
+## Checkbox accessibility addition
+
+Task `rnhx-ufj` extends the original Accessibility and Pressable modules.
+The original extraction hashes above remain historical evidence. The current
+source-boundary test checks the evolved hashes below and retains the unchanged
+hashes for the other extracted modules.
+
+The selected properties come from React Native 0.86.2
+`Libraries/Components/View/ViewAccessibility.d.ts`. The native checked field
+also supports mixed state; this binding exposes only the Boolean subset needed
+for two-state controls. Optional absence remains distinct from false.
+Caffeine task `caffeine-g8z.10.4` owns the consumer need and product behavior.
+
+| Evolved source     | SHA-256                                                            |
+| ------------------ | ------------------------------------------------------------------ |
+| `Accessibility.hx` | `73aae73b9e1dd6821a5b59f4ad2a3888d9e36327dd1979ff9096258dbdb933f9` |
+| `Pressable.hx`     | `82e50d1745106b6f8fc07d1fb7b61acd25859486d9cb7aaa8ac28202c75b0a83` |
