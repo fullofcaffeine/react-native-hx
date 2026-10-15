@@ -61,3 +61,9 @@ assert.match(
   /event\.nativeEvent\.selection\.end - event\.nativeEvent\.selection\.start/,
 );
 assert.match(proof, /selection=\{\{"start": 1, "end": 3\}\}/);
+
+assert.match(proof, /let input: TextInput \| null = null/);
+assert.match(proof, /value: TextInput \| null/);
+assert.match(proof, /<TextInput ref=\{bindInput\}/);
+assert.match(proof, /input\.focus\(\)/);
+assert.match(proof, /input\.blur\(\)/);

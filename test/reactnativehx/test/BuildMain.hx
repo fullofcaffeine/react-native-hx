@@ -63,7 +63,14 @@ function ProofScreen():Element {
     screen: screen
   });
 
-  function inspect(_event:PressEvent):Void {}
+  var input:Null<NativeTextInput> = null;
+  function bindInput(value:Null<NativeTextInput>):Void { input = value; }
+  function inspect(_event:PressEvent):Void {
+    if (input != null) {
+      input.focus();
+      input.blur();
+    }
+  }
   function changed(value:String):Void { trace(value.length); }
 
   // Preserve the closed union through the pinned compiler's JSX prop temporary.
@@ -71,7 +78,7 @@ function ProofScreen():Element {
   final capitalization:TextCapitalization = TextCapitalization.None;
   return <NativeScrollView style={styles.screen} contentContainerStyle={styles.action} keyboardShouldPersistTaps={keyboardTaps} testID="capture-scroll">
     <NativeView testID="proof-screen">
-    <NativeTextInput value="Example text" autoFocus={true} selection={{start: 1, end: 3}} onFocus={_ -> trace("focused")} onBlur={_ -> trace("blurred")} onSelectionChange={event -> trace(event.nativeEvent.selection.end - event.nativeEvent.selection.start)} onChangeText={changed} multiline={true} editable={true} placeholder="Write a note" accessibilityLabel="Note text" style={styles.label} testID="capture-input" />
+    <NativeTextInput ref={bindInput} value="Example text" autoFocus={true} selection={{start: 1, end: 3}} onFocus={_ -> trace("focused")} onBlur={_ -> trace("blurred")} onSelectionChange={event -> trace(event.nativeEvent.selection.end - event.nativeEvent.selection.start)} onChangeText={changed} multiline={true} editable={true} placeholder="Write a note" accessibilityLabel="Note text" style={styles.label} testID="capture-input" />
     <NativeTextInput selection={{start: 0}} secureTextEntry={true} autoCorrect={false} autoCapitalize={capitalization}
       accessibilityLabel="Password" style={styles.label} testID="password-input" />
     <NativeText accessibilityRole={AccessibilityRole.Header} style={styles.label}>

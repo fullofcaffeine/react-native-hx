@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 
 const packageRoot = fileURLToPath(new URL("../", import.meta.url));
 const fixtures = [
+  {
+    name: "wrong-input-ref",
+    diagnostic: "Null<reactnativehx.TextInput> should be String",
+  },
+  { name: "wrong-focus-argument", diagnostic: "Too many arguments" },
   { name: "wrong-selection-offset", diagnostic: "String should be Int" },
   {
     name: "wrong-focus-callback",
