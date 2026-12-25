@@ -1,4 +1,6 @@
-<!-- Logo: add the image here, above the title. -->
+<p align="center">
+  <img src="assets/logo.svg" alt="react-native-hx logo: a phone with one component inside another" height="150" />
+</p>
 
 <h1 align="center">react-native-hx</h1>
 
