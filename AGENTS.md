@@ -1,7 +1,11 @@
 # react-native-hx agent instructions
 
-react-native-hx is a private Haxe library for a small React Native surface.
+react-native-hx is an open-source Haxe library for a small React Native
+surface.
 This repository owns the library. Consumer repositories own product behavior.
+
+Outside contributors do not need the Beads steps in this file. These steps are
+for the maintainers and their agents.
 
 ## Bootstrap
 
@@ -28,8 +32,9 @@ Git author email. Never use a bare `bd` command in this repository.
 
 ## Ownership
 
-- react-native-hx owns the exact `View`, `Text`, `Pressable`, event,
-  accessibility-role, style, and `StyleSheet` contracts in `src/`.
+- react-native-hx owns the exact `View`, `Text`, `Pressable`, `TextInput`,
+  `ScrollView`, event, accessibility-role, style, and `StyleSheet` contracts in
+  `src/`.
 - Genes owns Haxe-to-TypeScript generation, HXX, and JavaScript interop.
 - React Native owns native runtime behavior and TypeScript declarations.
 - Consumers own navigation, screens, copy, storage, permissions, app
@@ -64,8 +69,11 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-Hosted CI is optional for this private repository. Local exact-head evidence
-is required. Record the command, versions, commit, and result in Beads and the
+`pnpm install` turns on the Git hooks in `.githooks/`. They run a secret scan and
+a file policy. Do not bypass a finding. See `docs/GIT_HOOKS.md`.
+
+Hosted CI runs the same gate and the secret scan. Local exact-head evidence is
+also required. Record the command, versions, commit, and result in Beads and the
 pull request.
 
 Use semantic versioning from `docs/versioning.md`. Consumers must pin an exact

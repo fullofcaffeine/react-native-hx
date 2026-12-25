@@ -27,49 +27,55 @@ A release needs this evidence on one unchanged commit:
 6. A clean checkout recovers dependencies and passes `pnpm check`.
 7. The pull request records agent ownership and exact local evidence.
 
-Tag the accepted merge as `v<version>`. Consumers must pin the merge commit,
-not a feature branch or a mutable branch name.
+Before the merge, set the new version in `package.json`, `haxelib.json`, this
+document, and the install command in `README.md`. Then tag the accepted merge as
+`v<version>`. Consumers must pin the merge commit or its release tag, not a
+feature branch or a mutable branch name.
 
-Do not remove the GameCarry incubator until GameCarry and Caffeine both pin the
-accepted replacement.
+The library is not published on npm. `package.json` keeps `"private": true` to
+prevent an accidental `npm publish`.
 
-## 0.2.0 candidate
+## 0.2.0
 
 This additive minor release introduces `TextInput` and `ScrollView` contracts.
-It retains the 0.1.0 React Native and Genes compatibility pins. The new controls
-need review and an accepted merge before consumer adoption. Existing extracted
-source remains unchanged.
+It retains the 0.1.0 React Native and Genes compatibility pins. Existing
+extracted source remains unchanged.
 
-## 0.3.0 candidate
+## 0.3.0
 
 This additive minor release exposes native password masking, correction, and
 closed capitalization options on the existing TextInput component. The pinned
 Genes, React Native, React, Expo, and TypeScript versions remain unchanged.
-Consumer adoption requires an accepted merge and separate device evidence.
+Consumers need separate device evidence.
 
-## 0.4.0 candidate
+## 0.4.0
 
 This additive minor release exposes the native checkbox role and optional
 Boolean checked and disabled accessibility states on Pressable. Mixed state
 is intentionally not exposed by this two-state subset. Existing toolchain and
 native dependency pins stay unchanged. The native properties describe a control;
 consumers still own its state, actions, persistence and device verification.
-Consumer adoption waits for review and an accepted merge.
 
-## 0.5.0 candidate
+## 0.5.0
 
 This additive minor release exposes native text focus, blur, selection-change,
 controlled selection and autoFocus properties. Focus events remain opaque.
 Selection events expose UTF-16 start and end offsets; a controlled caret can
 omit end. Existing dependency pins stay unchanged. Consumers own selection,
-composition, keyboard layout, commands and persistence. Adoption requires review
-and an accepted merge; the host bundle does not prove device interaction.
+composition, keyboard layout, commands and persistence. The
+host bundle does not prove device interaction.
 
-## 0.6.0 candidate
+## 0.6.0
 
 This additive minor release exposes a nullable callback ref on TextInput and
 its native focus and blur methods. React owns attachment and detachment;
 consumers must handle null and keep refs outside durable content. Existing
 dependency pins stay unchanged. The library adds no wrapper or focus policy.
-Consumer adoption requires review and an accepted merge. Native keyboard and
-focus behavior still need device evidence in each consumer.
+Native keyboard and focus behavior still need device evidence in each consumer.
+
+## 0.6.1
+
+This patch release is the first release under the MIT license. The earlier tags
+contain a notice that grants no license, so use version 0.6.1 or later. It does
+not change an authored Haxe type or a direct dependency. The lock file selects
+newer indirect packages that fix known vulnerabilities.
