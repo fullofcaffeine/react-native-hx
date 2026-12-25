@@ -1,7 +1,7 @@
 {
   "name": "react-native-hx",
   "url": "https://github.com/fullofcaffeine/react-native-hx",
-  "license": "Proprietary",
+  "license": "MIT",
   "tags": ["extern", "genes", "haxe", "react-native", "typescript"],
   "description": "Typed Haxe externs for a closed React Native component surface.",
   "version": "0.6.0",

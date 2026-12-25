@@ -2,7 +2,7 @@
   "name": "react-native-hx",
   "version": "0.6.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "main": "host/index.ts",
   "packageManager": "pnpm@10.13.1",

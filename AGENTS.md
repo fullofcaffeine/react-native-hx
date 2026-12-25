@@ -1,6 +1,7 @@
 # react-native-hx agent instructions
 
-react-native-hx is a private Haxe library for a small React Native surface.
+react-native-hx is an open-source Haxe library for a small React Native
+surface.
 This repository owns the library. Consumer repositories own product behavior.
 
 ## Bootstrap
@@ -64,7 +65,7 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-Hosted CI is optional for this private repository. Local exact-head evidence
+Hosted CI is optional for this repository. Local exact-head evidence
 is required. Record the command, versions, commit, and result in Beads and the
 pull request.
 

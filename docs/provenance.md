@@ -12,6 +12,7 @@ repository owner authorized this private extraction through Bead `gc-ea7.2`.
 - Reproducible Git archive SHA-256: `bb60d5c1c73849c6afac2e3a24f52b27abcdaa7f2226a30a6e983f884781ca47`
 - Package: `@gamecarry/react-native-hx` version `0.0.0`, private
 - Source license: no public redistribution grant
+- Current license: the owner later selected the MIT license. See `LICENSE`.
 
 The initial extraction kept five source modules byte-identical. `Style.hx` changes one
 documentation sentence to remove a GameCarry product name. Its types and

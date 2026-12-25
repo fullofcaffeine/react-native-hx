@@ -1,8 +1,19 @@
 # react-native-hx
 
-react-native-hx gives Haxe applications a small, typed React Native component
-surface. It emits direct imports from `react-native` and adds no wrapper
+react-native-hx gives [Haxe](https://haxe.org) applications a small, typed
+[React Native](https://reactnative.dev) component surface. You write components
+in Haxe. [Genes](https://github.com/fullofcaffeine/genes-ts) compiles them to
+TSX with direct imports from `react-native`. The library adds no wrapper
 runtime.
+
+## Status
+
+The library is before version 1.0. The surface is small on purpose, and a
+minor release can change a Haxe type. Each release is tested with React Native
+0.86.2, Haxe 4.3.7, and Genes 1.39.0. The tests prove strict types and an Expo
+Android bundle. They do not prove behavior on a device. The library is not
+published on Haxelib or npm. Install it from an exact Git revision, as shown
+below.
 
 The library contains these contracts:
 
@@ -25,12 +36,14 @@ configuration.
 This library does not unify React Native with React DOM or Electron. It does
 not contain an open style bag, product policy, or a JavaScript wrapper.
 
-## Install from an accepted revision
+## Install
 
-Use an authenticated SSH identity and add an exact Git revision through Lix:
+Your project needs Haxe, [Lix](https://github.com/lix-pm/lix.client), Genes, and
+the `react` and `react-native` npm packages. Add an exact commit of this
+repository through Lix. Use the commit of a release tag, for example `v0.6.0`:
 
 ```sh
-lix install git:git@github.com:/fullofcaffeine/react-native-hx#<accepted-commit>
+lix install github:fullofcaffeine/react-native-hx#<release-commit>
 ```
 
 Then add the library to a Haxe build:
@@ -39,7 +52,8 @@ Then add the library to a Haxe build:
 -lib react-native-hx
 ```
 
-The repository is private. The current license does not grant redistribution.
+The sections below show how to use the components. The file
+`test/reactnativehx/test/BuildMain.hx` is a complete example.
 
 ## Development
 
@@ -65,8 +79,12 @@ scripts/beads/bd.sh check
 scripts/beads/bd.sh prime
 ```
 
-See `docs/provenance.md` for the exact GameCarry source. See
+See `docs/provenance.md` for the origin of the source. See
 `docs/versioning.md` for compatibility and release rules.
+
+## License
+
+react-native-hx is available under the MIT license. See `LICENSE`.
 
 ## Text capture controls
 
