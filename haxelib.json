@@ -4,9 +4,9 @@
   "license": "MIT",
   "tags": ["extern", "genes", "haxe", "react-native", "typescript"],
   "description": "Typed Haxe externs for a closed React Native component surface.",
-  "version": "0.6.0",
-  "releasenote": "Add typed native TextInput refs and focus methods.",
-  "contributors": ["repository owner"],
+  "version": "0.6.1",
+  "releasenote": "First release under the MIT license. No Haxe type changes.",
+  "contributors": ["fullofcaffeine"],
   "classPath": "src",
   "dependencies": {
     "genes-ts": "1.39.0"

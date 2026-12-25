@@ -1,145 +1,176 @@
-# react-native-hx
+<!-- Logo: add the image here, above the title. -->
 
-react-native-hx gives [Haxe](https://haxe.org) applications a small, typed
-[React Native](https://reactnative.dev) component surface. You write components
-in Haxe. [Genes](https://github.com/fullofcaffeine/genes-ts) compiles them to
-TSX with direct imports from `react-native`. The library adds no wrapper
-runtime.
+<h1 align="center">react-native-hx</h1>
 
-## Status
+<p align="center">
+  <strong>Write React Native components in typed Haxe.</strong>
+</p>
 
-The library is before version 1.0. The surface is small on purpose, and a
-minor release can change a Haxe type. Each release is tested with React Native
-0.86.2, Haxe 4.3.7, and Genes 1.39.0. The tests prove strict types and an Expo
-Android bundle. They do not prove behavior on a device. The library is not
-published on Haxelib or npm. Install it from an exact Git revision, as shown
-below.
+<p align="center">
+  <a href="https://github.com/fullofcaffeine/react-native-hx/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/fullofcaffeine/react-native-hx/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue" /></a>
+  <a href=".haxerc"><img alt="Tested with Haxe 4.3.7" src="https://img.shields.io/badge/Haxe-4.3.7-ea8220" /></a>
+  <a href="package.json"><img alt="Tested with React Native 0.86.2" src="https://img.shields.io/badge/React%20Native-0.86.2-087ea4" /></a>
+</p>
 
-The library contains these contracts:
+<p align="center">
+  <a href="#why-use-it">Why</a> ·
+  <a href="#what-is-covered">What is covered</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="#development">Development</a>
+</p>
 
-- `View`, `Text`, and `Pressable`;
-- controlled `TextInput` and `ScrollView`;
-- the press callback event;
-- reviewed accessibility roles;
-- closed view-style and text-style records; and
-- generic `StyleSheet.create` identity.
+react-native-hx tells the [Haxe](https://haxe.org) compiler the exact types of a
+small set of [React Native](https://reactnative.dev) components.
+[Genes](https://github.com/fullofcaffeine/genes-ts) then writes ordinary TSX that
+imports from `react-native`. The library adds no runtime code of its own.
 
-Haxe rejects unsupported values before generation. React Native declarations
-then validate the generated TSX with strict TypeScript settings.
+**You write this Haxe:**
 
-## Boundary
+```haxe
+import genes.react.Element;
+import genes.react.JSX.*;
+import reactnativehx.Pressable in NativePressable;
+import reactnativehx.Pressable.PressEvent;
+import reactnativehx.Text in NativeText;
 
-The library owns component types and exact native imports. Each application
-owns navigation, screens, copy, storage, permissions, Expo policy, and app
-configuration.
+@:genes.reactComponent
+function HelloScreen():Element {
+  function pressed(_event:PressEvent):Void {
+    trace("pressed");
+  }
+  return <NativePressable accessibilityLabel="Say hello" onPress={pressed}>
+    <NativeText>Hello from Haxe</NativeText>
+  </NativePressable>;
+}
+```
 
-This library does not unify React Native with React DOM or Electron. It does
-not contain an open style bag, product policy, or a JavaScript wrapper.
+**Genes writes this TSX** (from `HelloScreen.tsx`,
+formatted with Prettier, without two helper imports):
+
+```tsx
+import { Pressable, Text } from "react-native";
+
+export function HelloScreen(): JSX.Element {
+  const pressed: (
+    _event: import("react-native").GestureResponderEvent,
+  ) => void = function (_event: import("react-native").GestureResponderEvent) {
+    console.log("src/HelloScreen.hx:10:", "pressed");
+  };
+  return (
+    <Pressable accessibilityLabel="Say hello" onPress={pressed}>
+      <Text>Hello from Haxe</Text>
+    </Pressable>
+  );
+}
+```
+
+## Why use it
+
+react-native-hx is for Haxe developers who want a mobile application with React
+Native, and who want to share typed Haxe code with it.
+
+- **Mistakes stop the build.** Haxe refuses an unknown accessibility role, font
+  weight, or callback type. Strict TypeScript then checks the output against
+  React Native's own types.
+- **The output is ordinary TSX.** You can import a Haxe component in an existing
+  React Native or Expo application.
+- **There is no wrapper.** Each component is React Native's own component.
+
+## What is covered
+
+| Haxe type                     | What you can do                                                   |
+| ----------------------------- | ----------------------------------------------------------------- |
+| `reactnativehx.View`          | Group and lay out content                                         |
+| `reactnativehx.Text`          | Show text                                                         |
+| `reactnativehx.Pressable`     | Handle a press; show a button or checkbox to assistive technology |
+| `reactnativehx.TextInput`     | Enter text or a password; control the focus and selection         |
+| `reactnativehx.ScrollView`    | Scroll content; choose what a tap does while the keyboard is open |
+| `reactnativehx.StyleSheet`    | Create styles from the closed `ViewStyle` and `TextStyle` records |
+| `reactnativehx.Accessibility` | Use the reviewed accessibility roles and states                   |
+
+[docs/components.md](docs/components.md) explains the text and scroll controls.
+[BuildMain.hx](test/reactnativehx/test/BuildMain.hx) uses each component.
 
 ## Install
 
-Your project needs Haxe, [Lix](https://github.com/lix-pm/lix.client), Genes, and
-the `react` and `react-native` npm packages. Add an exact commit of this
-repository through Lix. Use the commit of a release tag, for example `v0.6.0`:
+You need [Haxe](https://haxe.org) 4.3.7, the
+[Lix](https://github.com/lix-pm/lix.client) package manager, and the `react`
+and `react-native` npm packages. If your project does not use Lix yet, run these
+commands in its root directory:
 
 ```sh
-lix install github:fullofcaffeine/react-native-hx#<release-commit>
+npm install --global lix
+lix scope create
+lix install haxe 4.3.7
 ```
 
-Then add the library to a Haxe build:
+Then install the release tag:
+
+```sh
+lix install github:fullofcaffeine/react-native-hx#v0.6.1
+```
+
+Lix writes the exact commit to `haxe_libraries/react-native-hx.hxml`. Commit
+that file, so that each build uses the same source. Lix also installs the Genes
+revision that this library is tested with. Do not install an earlier tag. The
+earlier tags do not contain the MIT license.
+
+Save the example above as `src/HelloScreen.hx`. Create `build.hxml`, and then run
+`haxe build.hxml`:
 
 ```hxml
 -lib react-native-hx
+-cp src
+HelloScreen
+-js src-gen/index.tsx
+-D genes.ts
+-D genes.ts.jsx_import_source=react
+-D genes.ts.no_extension
 ```
 
-The sections below show how to use the components. The file
-`test/reactnativehx/test/BuildMain.hx` is a complete example.
+Import the component in your React Native or Expo application:
+
+```tsx
+import { HelloScreen } from "./src-gen/HelloScreen";
+
+export default function App() {
+  return <HelloScreen />;
+}
+```
+
+## Limits
+
+- The library is before version 1.0. A minor release can change a Haxe type.
+- It covers only the components in the table, and only some of their properties.
+  It has no images, virtualized lists, or animation.
+- It is tested with React Native 0.86.2, Haxe 4.3.7, and Genes 1.39.0.
+- The tests prove strict types and an Expo Android bundle. They do not prove
+  behavior on a device.
+- It is not published on Haxelib or npm.
+- It does not join React Native with React DOM or Electron. Your application owns
+  navigation, screens, storage, permissions, and Expo configuration.
 
 ## Development
 
-Use Node 22.22.0 and pnpm 10.13.1. Then run:
+Use Node 22.22.0 and pnpm 10.13.1:
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm check
 ```
 
-The gate compiles authored Haxe with Genes. It applies strict TypeScript
-checking and examines the generated output. Negative Haxe fixtures prove that
-closed roles, styles, and callbacks do not widen.
+The check compiles the Haxe source, applies strict TypeScript, and examines the
+generated output. It proves that Haxe refuses wrong roles, styles, and callbacks.
+Then it exports a real Expo Android bundle. It needs no Android SDK or device.
 
-Generated files stay under `build/`. They are removable and are not source.
-
-## Task coordination
-
-Run the reviewed Beads route before a task operation:
-
-```sh
-scripts/beads/bd.sh check
-scripts/beads/bd.sh prime
-```
-
-See `docs/provenance.md` for the origin of the source. See
-`docs/versioning.md` for compatibility and release rules.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to propose a change.
+- [SECURITY.md](SECURITY.md): how to report a vulnerability in private.
+- [docs/versioning.md](docs/versioning.md): compatibility and release rules.
+- [docs/provenance.md](docs/provenance.md): the origin of the source.
 
 ## License
 
-react-native-hx is available under the MIT license. See `LICENSE`.
-
-## Text capture controls
-
-Version 0.2.0 adds a small text-entry surface for mobile capture. `TextInput`
-accepts a string value and a `String -> Void` change callback. It also supports
-multiline and editable flags, placeholder text, an accessibility label, a test
-identifier, and the existing text-style subset.
-
-`ScrollView` accepts children, viewport and content styles, an accessibility
-label, and a test identifier. `KeyboardTapPersistence` selects `Always`,
-`Never`, or `Handled`. Deprecated Boolean aliases are outside this subset.
-The consumer must provide a bounded viewport and choose its keyboard layout.
-
-For example, authored Haxe can use these direct native components:
-
-```haxe
-import reactnativehx.TextInput in NativeTextInput;
-import reactnativehx.ScrollView in NativeScrollView;
-import reactnativehx.ScrollView.KeyboardTapPersistence;
-
-// `text` and `setText` belong to the consuming component.
-final taps:KeyboardTapPersistence = KeyboardTapPersistence.Handled;
-return <NativeScrollView keyboardShouldPersistTaps={taps}>
-  <NativeTextInput value={text} onChangeText={setText} multiline={true}
-    accessibilityLabel="Note text" />
-</NativeScrollView>;
-```
-
-React Native owns native input and scroll behavior. The consumer owns state,
-validation, saving, recovery, and keyboard accessibility. The host export test
-proves bundling only. It does not prove typing, scrolling, or keyboard behavior
-on a device. Text input refs, selection, submission events,
-virtualized lists, and automatic keyboard layout remain outside this addition.
-
-The pinned Genes compiler can widen an inline enum literal when it extracts
-nested JSX props into a temporary object. The example uses a typed local value
-to preserve the closed union. This compiler limitation remains separate from
-the binding contract; no generated output or native types are weakened.
-
-## Password input options
-
-Version 0.3.0 adds optional `secureTextEntry` and `autoCorrect` Boolean props.
-`TextCapitalization` selects `None`, `Sentences`, `Words`, or `Characters` for
-`autoCapitalize`. Omitted props retain React Native defaults.
-
-```haxe
-import reactnativehx.TextInput.TextCapitalization;
-
-final capitalization:TextCapitalization = TextCapitalization.None;
-return <NativeTextInput secureTextEntry={true} autoCorrect={false}
-  autoCapitalize={capitalization} accessibilityLabel="Password" />;
-```
-
-Use a single-line field: React Native does not support secure entry with
-multiline input. Masking changes the native display only. The consumer still
-owns validation, session lifetime, secret handling, and protected storage.
-The fixture sends no password to logs or persistent storage. Native device
-behavior requires a separate consumer test; Expo export proves bundling only.
+[MIT](LICENSE), from version 0.6.1 on. The tags `v0.1.0` to `v0.6.0` contain a
+notice that grants no license.

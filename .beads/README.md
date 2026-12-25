@@ -1,81 +1,54 @@
-# Beads - AI-Native Issue Tracking
+# react-native-hx Beads coordination
 
-Welcome to Beads! This repository uses **Beads** for issue tracking - a modern, AI-native tool designed to live directly in your codebase alongside your code.
+The repository-owned Beads database is the authority for tasks and shared
+library coordination. Every operation must go through the reviewed repository
+wrapper. Do not bypass it. This directory is for the maintainers. Outside
+contributors do not need it.
 
-## What is Beads?
+## Required preflight
 
-Beads is issue tracking that lives in your repo, making it perfect for AI coding agents and developers who want their issues close to their code. No web UI required - everything works through the CLI and integrates seamlessly with git.
+Run the compatibility check before every write:
 
-**Learn more:** [github.com/steveyegge/beads](https://github.com/steveyegge/beads)
-
-## Quick Start
-
-### Essential Commands
-
-```bash
-# Create new issues
-bd create "Add user authentication"
-
-# View all issues
-bd list
-
-# View issue details
-bd show <issue-id>
-
-# Update issue status
-bd update <issue-id> --claim
-bd update <issue-id> --status done
-
-# Sync with Dolt remote
-bd dolt push
+```sh
+scripts/beads/bd.sh check
 ```
 
-### Working with Issues
+If that check reports that no database exists, recover it in this order:
 
-Issues in Beads are:
-- **Git-native**: Stored in Dolt database with version control and branching
-- **AI-friendly**: CLI-first design works perfectly with AI coding agents
-- **Branch-aware**: Issues can follow your branch workflow
-- **Sync-ready**: Uses Dolt remotes for backup and team sharing
-
-## Why Beads?
-
-✨ **AI-Native Design**
-- Built specifically for AI-assisted development workflows
-- CLI-first interface works seamlessly with AI coding agents
-- No context switching to web UIs
-
-🚀 **Developer Focused**
-- Issues live in your repo, right next to your code
-- Works offline, syncs when you push
-- Fast, lightweight, and stays out of your way
-
-🔧 **Git Integration**
-- Dolt-native sync via bd dolt push / bd dolt pull
-- Branch-aware issue tracking
-- Dolt-native three-way merge resolution
-
-## Get Started with Beads
-
-Try Beads in your own projects:
-
-```bash
-# Install Beads
-curl -sSL https://raw.githubusercontent.com/steveyegge/beads/main/scripts/install.sh | bash
-
-# Initialize in your repo
-bd init
-
-# Create your first issue
-bd create "Try out Beads"
+```sh
+scripts/beads/bd.sh check
+scripts/beads/bd.sh bootstrap --actor react-native-hx-agent
+scripts/beads/bd.sh check
 ```
 
-## Learn More
+Do not run `bootstrap` unless the first check reports no database. Its actor
+flag follows the subcommand so the wrapper can select the recovery route.
 
-- **Documentation**: [github.com/steveyegge/beads/docs](https://github.com/steveyegge/beads/tree/main/docs)
-- **Quick Start Guide**: Run `bd quickstart`
-- **Examples**: [github.com/steveyegge/beads/examples](https://github.com/steveyegge/beads/tree/main/examples)
+## Agent writes
 
----
+Use the stable role actor for every agent write:
 
-*Beads: Issue tracking that moves at the speed of thought* ⚡
+```sh
+scripts/beads/bd.sh --actor react-native-hx-agent <write-command>
+```
+
+Use a role-based Git author email for agent writes. Do not copy ambient personal
+identity or environment data into task metadata or comments.
+
+## Read coordination context
+
+Load the repository context before a shared-library change:
+
+```sh
+scripts/beads/bd.sh prime
+```
+
+## Synchronize the database
+
+Route Dolt synchronization through the same wrapper. Run the preflight first,
+then use the stable actor because synchronization changes durable state:
+
+```sh
+scripts/beads/bd.sh --actor react-native-hx-agent dolt pull
+scripts/beads/bd.sh --actor react-native-hx-agent dolt push
+```

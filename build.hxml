@@ -3,7 +3,7 @@
 -cp test
 --main reactnativehx.test.BuildMain
 
-# This package proves a narrow React Native surface without GameCarry policy.
+# This package proves a narrow React Native surface without product policy.
 -js src-gen/index.tsx
 -D genes.ts
 -D genes.ts.jsx_import_source=react

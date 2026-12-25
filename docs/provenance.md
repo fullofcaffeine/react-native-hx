@@ -1,7 +1,7 @@
 # Source provenance
 
-react-native-hx began as a product-neutral incubator in GameCarry. The
-repository owner authorized this private extraction through Bead `gc-ea7.2`.
+react-native-hx began as a product-neutral package in the GameCarry repository.
+The owner of both repositories approved the move to this repository.
 
 ## Accepted source
 
@@ -11,8 +11,8 @@ repository owner authorized this private extraction through Bead `gc-ea7.2`.
 - Git tree: `a9b4ac972195f3d4db43a9f5cd0af097329c6b2c`
 - Reproducible Git archive SHA-256: `bb60d5c1c73849c6afac2e3a24f52b27abcdaa7f2226a30a6e983f884781ca47`
 - Package: `@gamecarry/react-native-hx` version `0.0.0`, private
-- Source license: no public redistribution grant
-- Current license: the owner later selected the MIT license. See `LICENSE`.
+- Source license: that revision contained no license grant
+- Current license: MIT, from react-native-hx version `0.6.1` on. See `LICENSE`.
 
 The initial extraction kept five source modules byte-identical. `Style.hx` changes one
 documentation sentence to remove a GameCarry product name. Its types and
@@ -59,11 +59,11 @@ GameCarry introduced the source in commit
 The repository bootstrap and host fixture are extraction changes. They are not
 part of the accepted GameCarry subtree. Product policy remains in consumers.
 
-## Text capture addition
+## Text entry addition
 
-Task `rnhx-ybs` adds authored bindings in this library. Caffeine task
-`caffeine-g8z.10` supplies the concrete consumer need: editable text inside a
-scrollable mobile capture screen. No Caffeine source or product policy is copied.
+Version `0.2.0` added the `TextInput` and `ScrollView` bindings. They were
+written in this repository because a second product needed them. No product
+source or policy was copied.
 
 The property types come from the pinned React Native 0.86.2 declarations:
 `Libraries/Components/TextInput/TextInput.d.ts` and
@@ -74,7 +74,7 @@ to the original six modules; the two new modules were separately authored.
 
 ## Checkbox accessibility addition
 
-Task `rnhx-ufj` extends the original Accessibility and Pressable modules.
+Version `0.4.0` extended the original Accessibility and Pressable modules.
 The original extraction hashes above remain historical evidence. The current
 source-boundary test checks the evolved hashes below and retains the unchanged
 hashes for the other extracted modules.
@@ -83,7 +83,6 @@ The selected properties come from React Native 0.86.2
 `Libraries/Components/View/ViewAccessibility.d.ts`. The native checked field
 also supports mixed state; this binding exposes only the Boolean subset needed
 for two-state controls. Optional absence remains distinct from false.
-Caffeine task `caffeine-g8z.10.4` owns the consumer need and product behavior.
 
 | Evolved source     | SHA-256                                                            |
 | ------------------ | ------------------------------------------------------------------ |
@@ -92,9 +91,8 @@ Caffeine task `caffeine-g8z.10.4` owns the consumer need and product behavior.
 
 ## Text focus and selection addition
 
-Task `rnhx-azm` adds properties to the separately authored TextInput binding.
-Caffeine task `caffeine-g8z.10.4` needs an active-block toolbar and focus after
-insertion. React Native 0.86.2 owns the declarations in
+Versions `0.5.0` and `0.6.0` added focus, selection, and ref properties to the
+separately authored TextInput binding. React Native 0.86.2 owns the declarations in
 `Libraries/Components/TextInput/TextInput.d.ts` and
 `Libraries/Types/CoreEventTypes.d.ts`. The binding names the exported native
 event types directly. It contains no DOM adapter or product policy.
